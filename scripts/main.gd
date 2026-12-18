@@ -1,25 +1,52 @@
 extends Node3D
 
 func _ready():
-
 	create_table()
 	create_camera()
 	create_lighting()
 
+	add_child(preload("res://sky_garden/garden.gd").new())
+
 	var battlefield = preload(
-	    "res://scripts/battlefield.gd"
+	    "res://card_view/board.gd"
 	).new()
 
 	add_child(battlefield)
 
 	var hand_manager = preload(
-	    "res://scripts/hand_manager.gd"
+	    "res://card_view/hand.gd"
 	).new()
 
 	add_child(hand_manager)
 
 	hand_manager.card_played.connect(
 		battlefield.play_card
+	)
+
+	battlefield.card_returned.connect(
+		hand_manager.return_card
+	)
+
+	# Turn management
+	var turn_manager = preload(
+	    "res://scripts/turn_manager.gd"
+	).new()
+
+	add_child(turn_manager)
+
+	# User interface
+	var hud = preload(
+		"res://scripts/hud_manager.gd"
+	).new()
+
+	add_child(hud)
+
+	hud.setup(turn_manager)
+
+	hud.hide()
+
+	hand_manager.keep_button.pressed.connect(
+		hud.show
 	)
 
 

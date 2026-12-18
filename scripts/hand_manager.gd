@@ -38,7 +38,9 @@ func deal_hand():
 
 
 func draw_card():
-	var data = card_data.pick_random()
+	add_card_to_hand(card_data.pick_random())
+
+func add_card_to_hand(data):
 
 	var card = Panel.new()
 	card.set_meta("card_name", data[0])
@@ -278,4 +280,8 @@ func card_input(event, card):
 			card.queue_free()
 			arrange_hand()
 			
-			
+func return_card(card_name: String, card_color: Color):
+	add_card_to_hand([
+		card_name,
+		card_color.to_html()
+	])

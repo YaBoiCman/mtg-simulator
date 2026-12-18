@@ -1,0 +1,944 @@
+{
+  "library": [
+    {
+      "name": "Aetherflux Reservoir",
+      "quantity": 1,
+      "set": "plst",
+      "collector": "KLD-192",
+      "foil": false,
+      "categories": [
+        "Lifegain"
+      ]
+    },
+    {
+      "name": "Altar of the Brood",
+      "quantity": 1,
+      "set": "ktk",
+      "collector": "216",
+      "foil": false,
+      "categories": [
+        "Mill"
+      ]
+    },
+    {
+      "name": "An Offer You Can't Refuse",
+      "quantity": 1,
+      "set": "fic",
+      "collector": "267",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Ancient Silver Dragon",
+      "quantity": 1,
+      "set": "clb",
+      "collector": "56",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Animate Dead",
+      "quantity": 1,
+      "set": "soc",
+      "collector": "207",
+      "foil": false,
+      "categories": [
+        "Recursion"
+      ]
+    },
+    {
+      "name": "Aphetto Alchemist",
+      "quantity": 1,
+      "set": "plst",
+      "collector": "ONS-64",
+      "foil": false,
+      "categories": [
+        "Untap"
+      ]
+    },
+    {
+      "name": "Arcane Denial",
+      "quantity": 1,
+      "set": "msc",
+      "collector": "147",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Arcane Signet",
+      "quantity": 1,
+      "set": "msc",
+      "collector": "191",
+      "foil": false,
+      "categories": [
+        "Ramp"
+      ]
+    },
+    {
+      "name": "Archon of Cruelty",
+      "quantity": 1,
+      "set": "m3c",
+      "collector": "197",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Banishing Knack",
+      "quantity": 1,
+      "set": "eve",
+      "collector": "17",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Brain Freeze",
+      "quantity": 1,
+      "set": "plst",
+      "collector": "SCG-29",
+      "foil": false,
+      "categories": [
+        "Mill"
+      ]
+    },
+    {
+      "name": "Brainstorm",
+      "quantity": 1,
+      "set": "tle",
+      "collector": "155",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Buried Alive",
+      "quantity": 1,
+      "set": "mh3",
+      "collector": "273",
+      "foil": false,
+      "categories": [
+        "Tutor"
+      ]
+    },
+    {
+      "name": "Clearwater Pathway // Murkwater Pathway",
+      "quantity": 1,
+      "set": "plst",
+      "collector": "ZNR-260",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Command Tower",
+      "quantity": 1,
+      "set": "msc",
+      "collector": "233",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Counterspell",
+      "quantity": 1,
+      "set": "dsc",
+      "collector": "114",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Cyclonic Rift",
+      "quantity": 1,
+      "set": "rvr",
+      "collector": "313",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Damnation",
+      "quantity": 1,
+      "set": "2x2",
+      "collector": "73",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Dark Ritual",
+      "quantity": 1,
+      "set": "msc",
+      "collector": "793",
+      "foil": false,
+      "categories": [
+        "Ramp"
+      ]
+    },
+    {
+      "name": "Darkslick Shores",
+      "quantity": 1,
+      "set": "otc",
+      "collector": "281",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Demonic Tutor",
+      "quantity": 1,
+      "set": "cmm",
+      "collector": "150",
+      "foil": false,
+      "categories": [
+        "Tutor"
+      ]
+    },
+    {
+      "name": "Dimir Signet",
+      "quantity": 1,
+      "set": "drc",
+      "collector": "129",
+      "foil": false,
+      "categories": [
+        "Ramp"
+      ]
+    },
+    {
+      "name": "Drowned Catacomb",
+      "quantity": 1,
+      "set": "msc",
+      "collector": "239",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Entomb",
+      "quantity": 1,
+      "set": "dmr",
+      "collector": "304",
+      "foil": false,
+      "categories": [
+        "Tutor"
+      ]
+    },
+    {
+      "name": "Fabricate",
+      "quantity": 1,
+      "set": "plst",
+      "collector": "M10-52",
+      "foil": false,
+      "categories": [
+        "Tutor"
+      ]
+    },
+    {
+      "name": "Fatestitcher",
+      "quantity": 1,
+      "set": "plst",
+      "collector": "ALA-43",
+      "foil": false,
+      "categories": [
+        "Creature"
+      ]
+    },
+    {
+      "name": "Feed the Swarm",
+      "quantity": 1,
+      "set": "tle",
+      "collector": "257",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Fell the Profane // Fell Mire",
+      "quantity": 1,
+      "set": "mh3",
+      "collector": "244",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Fellwar Stone",
+      "quantity": 1,
+      "set": "msc",
+      "collector": "285",
+      "foil": false,
+      "categories": [
+        "Ramp"
+      ]
+    },
+    {
+      "name": "Forensic Researcher",
+      "quantity": 1,
+      "set": "mkm",
+      "collector": "58",
+      "foil": false,
+      "categories": [
+        "Untap"
+      ]
+    },
+    {
+      "name": "Frantic Search",
+      "quantity": 1,
+      "set": "tle",
+      "collector": "159",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Gloomlake Verge",
+      "quantity": 1,
+      "set": "dsk",
+      "collector": "260",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Hullbreaker Horror",
+      "quantity": 1,
+      "set": "inr",
+      "collector": "357",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Ioreth of the Healing House",
+      "quantity": 1,
+      "set": "ltr",
+      "collector": "56",
+      "foil": false,
+      "categories": [
+        "Untap"
+      ]
+    },
+    {
+      "name": "Island",
+      "quantity": 10,
+      "set": "trk",
+      "collector": "319",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Jin-Gitaxias, Core Augur",
+      "quantity": 1,
+      "set": "plst",
+      "collector": "NPH-37",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Jin-Gitaxias, Progress Tyrant",
+      "quantity": 1,
+      "set": "neo",
+      "collector": "59",
+      "foil": false,
+      "categories": [
+        "Copy"
+      ]
+    },
+    {
+      "name": "Kitsa, Otterball Elite",
+      "quantity": 1,
+      "set": "blb",
+      "collector": "54",
+      "foil": false,
+      "categories": [
+        "Copy"
+      ]
+    },
+    {
+      "name": "Ledger Shredder",
+      "quantity": 1,
+      "set": "snc",
+      "collector": "46",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Likeness Looter",
+      "quantity": 1,
+      "set": "woe",
+      "collector": "208",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Lim-Dûl's Vault",
+      "quantity": 1,
+      "set": "c13",
+      "collector": "197",
+      "foil": false,
+      "categories": [
+        "Tutor"
+      ]
+    },
+    {
+      "name": "Lotus Petal",
+      "quantity": 1,
+      "set": "plst",
+      "collector": "TMP-294",
+      "foil": false,
+      "categories": [
+        "Ramp"
+      ]
+    },
+    {
+      "name": "Malakir Rebirth // Malakir Mire",
+      "quantity": 1,
+      "set": "znr",
+      "collector": "111",
+      "foil": false,
+      "categories": [
+        "Protection"
+      ]
+    },
+    {
+      "name": "Malevolent Hermit // Benevolent Geist",
+      "quantity": 1,
+      "set": "mid",
+      "collector": "61",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Massacre Wurm",
+      "quantity": 1,
+      "set": "fdn",
+      "collector": "714",
+      "foil": true,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Merchant Scroll",
+      "quantity": 1,
+      "set": "8ed",
+      "collector": "91",
+      "foil": false,
+      "categories": [
+        "Tutor"
+      ]
+    },
+    {
+      "name": "Minamo, School at Water's Edge",
+      "quantity": 1,
+      "set": "plst",
+      "collector": "CHK-279",
+      "foil": true,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Monument to Endurance",
+      "quantity": 1,
+      "set": "dft",
+      "collector": "237",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Morphic Pool",
+      "quantity": 1,
+      "set": "clb",
+      "collector": "357",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Mox Amber",
+      "quantity": 1,
+      "set": "dom",
+      "collector": "224",
+      "foil": false,
+      "categories": [
+        "Ramp"
+      ]
+    },
+    {
+      "name": "Mox Opal",
+      "quantity": 1,
+      "set": "2xm",
+      "collector": "275",
+      "foil": false,
+      "categories": [
+        "Ramp"
+      ]
+    },
+    {
+      "name": "Mystic Remora",
+      "quantity": 1,
+      "set": "dmr",
+      "collector": "288",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Necromancy",
+      "quantity": 1,
+      "set": "mkc",
+      "collector": "131",
+      "foil": false,
+      "categories": [
+        "Recursion"
+      ]
+    },
+    {
+      "name": "Nezahal, Primal Tide",
+      "quantity": 1,
+      "set": "cmr",
+      "collector": "401",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "quantity": 1,
+      "set": "neo",
+      "collector": "271",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Polluted Delta",
+      "quantity": 1,
+      "set": "mh3",
+      "collector": "224",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Ponder",
+      "quantity": 1,
+      "set": "tdc",
+      "collector": "159",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Portal to Phyrexia",
+      "quantity": 1,
+      "set": "bro",
+      "collector": "240",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Preordain",
+      "quantity": 1,
+      "set": "tdc",
+      "collector": "161",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Reanimate",
+      "quantity": 1,
+      "set": "fic",
+      "collector": "282",
+      "foil": false,
+      "categories": [
+        "Recursion"
+      ]
+    },
+    {
+      "name": "Retraction Helix",
+      "quantity": 1,
+      "set": "plst",
+      "collector": "A25-71",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Rhystic Study",
+      "quantity": 1,
+      "set": "j22",
+      "collector": "114",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Sea Gate Restoration // Sea Gate, Reborn",
+      "quantity": 1,
+      "set": "znr",
+      "collector": "76",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Sheoldred, the Apocalypse",
+      "quantity": 1,
+      "set": "dmu",
+      "collector": "107",
+      "foil": false,
+      "categories": [
+        "Lifegain"
+      ]
+    },
+    {
+      "name": "Sheoldred, Whispering One",
+      "quantity": 1,
+      "set": "plst",
+      "collector": "NPH-73",
+      "foil": false,
+      "categories": [
+        "Recursion"
+      ]
+    },
+    {
+      "name": "Sink into Stupor // Soporific Springs",
+      "quantity": 1,
+      "set": "mh3",
+      "collector": "241",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Sol Ring",
+      "quantity": 1,
+      "set": "msc",
+      "collector": "211",
+      "foil": false,
+      "categories": [
+        "Ramp"
+      ]
+    },
+    {
+      "name": "Spellseeker",
+      "quantity": 1,
+      "set": "cmm",
+      "collector": "120",
+      "foil": false,
+      "categories": [
+        "Tutor"
+      ]
+    },
+    {
+      "name": "Swamp",
+      "quantity": 8,
+      "set": "trk",
+      "collector": "321",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Takenuma, Abandoned Mire",
+      "quantity": 1,
+      "set": "neo",
+      "collector": "278",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Teferi's Ageless Insight",
+      "quantity": 1,
+      "set": "j25",
+      "collector": "371",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Toxrill, the Corrosive",
+      "quantity": 1,
+      "set": "vow",
+      "collector": "132",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Trinket Mage",
+      "quantity": 1,
+      "set": "plst",
+      "collector": "DDU-41",
+      "foil": false,
+      "categories": [
+        "Tutor"
+      ]
+    },
+    {
+      "name": "Unctus, Grand Metatect",
+      "quantity": 1,
+      "set": "one",
+      "collector": "75",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Underground River",
+      "quantity": 1,
+      "set": "fic",
+      "collector": "439",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Underground Sea",
+      "quantity": 1,
+      "set": "3ed",
+      "collector": "290",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Urza's Saga",
+      "quantity": 1,
+      "set": "mh2",
+      "collector": "259",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Valley Floodcaller",
+      "quantity": 1,
+      "set": "blb",
+      "collector": "79",
+      "foil": false,
+      "categories": [
+        "Pump"
+      ]
+    },
+    {
+      "name": "Vohar, Vodalian Desecrator",
+      "quantity": 1,
+      "set": "dmu",
+      "collector": "226",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Walking Ballista",
+      "quantity": 1,
+      "set": "fic",
+      "collector": "371",
+      "foil": false,
+      "categories": [
+        "Removal"
+      ]
+    },
+    {
+      "name": "Watery Grave",
+      "quantity": 1,
+      "set": "trk",
+      "collector": "306",
+      "foil": false,
+      "categories": [
+        "Land"
+      ]
+    },
+    {
+      "name": "Windfall",
+      "quantity": 1,
+      "set": "otc",
+      "collector": "123",
+      "foil": false,
+      "categories": [
+        "Draw"
+      ]
+    },
+    {
+      "name": "Wishclaw Talisman",
+      "quantity": 1,
+      "set": "fdn",
+      "collector": "617",
+      "foil": false,
+      "categories": [
+        "Tutor"
+      ]
+    }
+  ],
+  "commanders": [
+    {
+      "name": "Rona, Herald of Invasion // Rona, Tolarian Obliterator",
+      "quantity": 1,
+      "set": "mom",
+      "collector": "75",
+      "foil": false,
+      "categories": [
+        "Commander{top}"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Cuombajj Witches",
+      "quantity": 1,
+      "set": "cmr",
+      "collector": "116",
+      "foil": false,
+      "categories": [
+        "Maybeboard{noDeck}{noPrice}",
+        "Sideboard",
+        "Pingers"
+      ]
+    },
+    {
+      "name": "Curiosity",
+      "quantity": 1,
+      "set": "plst",
+      "collector": "8ED-72",
+      "foil": false,
+      "categories": [
+        "Maybeboard{noDeck}{noPrice}",
+        "Sideboard",
+        "Draw"
+      ]
+    },
+    {
+      "name": "Kelpie Guide",
+      "quantity": 1,
+      "set": "stx",
+      "collector": "45",
+      "foil": false,
+      "categories": [
+        "Maybeboard{noDeck}{noPrice}",
+        "Sideboard",
+        "Untap"
+      ]
+    },
+    {
+      "name": "Living Death",
+      "quantity": 1,
+      "set": "tdc",
+      "collector": "185",
+      "foil": false,
+      "categories": [
+        "Maybeboard{noDeck}{noPrice}",
+        "Sideboard",
+        "Recursion"
+      ]
+    },
+    {
+      "name": "Mirran Spy",
+      "quantity": 1,
+      "set": "mbs",
+      "collector": "26",
+      "foil": false,
+      "categories": [
+        "Maybeboard{noDeck}{noPrice}",
+        "Sideboard",
+        "Untap"
+      ]
+    },
+    {
+      "name": "Teferi, Master of Time",
+      "quantity": 1,
+      "set": "m21",
+      "collector": "275",
+      "foil": false,
+      "categories": [
+        "Maybeboard{noDeck}{noPrice}",
+        "Sideboard",
+        "Draw"
+      ]
+    },
+    {
+      "name": "Ulamog, the Infinite Gyre",
+      "quantity": 1,
+      "set": "2x2",
+      "collector": "3",
+      "foil": false,
+      "categories": [
+        "Maybeboard{noDeck}{noPrice}",
+        "Sideboard",
+        "Removal"
+      ]
+    },
+    {
+      "name": "Vizier of Tumbling Sands",
+      "quantity": 1,
+      "set": "cmm",
+      "collector": "131",
+      "foil": false,
+      "categories": [
+        "Maybeboard{noDeck}{noPrice}",
+        "Sideboard",
+        "Untap"
+      ]
+    }
+  ]
+}
