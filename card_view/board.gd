@@ -1,12 +1,11 @@
 extends "res://scripts/battlefield.gd"
 const Viewer = preload("res://card_view/view.gd")
 
-func inspect_card(card):
-    Viewer.inspect_card(self,Viewer.lookup(card.card_name))
-
-func play_card(card_name: String, card_color: Color):
-    super(card_name,card_color)
-    var tex := Viewer.picture(Viewer.lookup(card_name))
+func show_id(id: int):
+    var row = state.records[id]
+    play_card(row.name, state.tint(id))
+    cards.back().set_meta("id",id)
+    var tex := Viewer.picture(row)
     if not tex:
         return
     var played = cards.back()

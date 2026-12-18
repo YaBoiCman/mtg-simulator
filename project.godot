@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Mtg Simulator"
+config/name="Mtg Simulator - Zones"
 run/main_scene="uid://bqe6sq808v1rq"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
