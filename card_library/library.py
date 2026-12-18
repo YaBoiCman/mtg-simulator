@@ -19,7 +19,7 @@ def faces(deck):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder",type=Path,nargs="?",default=ROOT/'inbox')
-    p.add_argument("--install",action='store_true',help="Back up and update the previous inspector")
+    p.add_argument("--install",action='store_true',help="Legacy flag. The inspector is already integrated.")
     a=p.parse_args()
     view=DEST.parent/'view.gd'
     if not view.is_file() or not (PROJECT/'deck_import/active.json').is_file():
@@ -28,13 +28,7 @@ def main():
     deck=json.loads((PROJECT/'deck_import/active.json').read_text(encoding='utf-8-sig'))
     cards=dict(faces(deck))
     if a.install:
-        patch=(ROOT/'inspector.template').read_bytes()
-        if view.read_bytes()!=patch:
-            backup=ROOT/'original_view.backup'
-            if backup.exists(): p.error('Backup exists and inspector has changed. No overwrite.')
-            shutil.copyfile(view,backup)
-            view.write_bytes(patch)
-            print('Updated Inspect. Original saved as card_library/original_view.backup')
+        print("Inspector already integrated. Importing files only.")
     DEST.mkdir(exist_ok=True)
     aliases=defaultdict(set)
     for k,title in cards.items():

@@ -3,6 +3,8 @@ const Viewer = preload("res://card_view/view.gd")
 const DEST := {"battlefield":"Play to battlefield","hand":"Return to hand","graveyard":"Move to graveyard","exile":"Exile","command":"Return to command zone","library":"Put on top of library"}
 var state
 var rivals
+var opponent := -1
+var public_zone := ""
 var buttons := {}
 var life_label: Label
 var dialog: ColorRect
@@ -45,6 +47,9 @@ func setup(model, portraits):
     layer = 3
     state = model
     rivals = portraits
+    rivals.state = model
+    rivals.selected_seat.connect(show_opponent)
+    state.opponent_changed.connect(_refresh_opponent)
     var left := VBoxContainer.new()
     add_child(left)
     left.position = Vector2(15,121)
@@ -64,7 +69,7 @@ func setup(model, portraits):
     var bar := HBoxContainer.new()
     bottom.add_child(bar)
     button(bar,"−",state.adjust.bind(0,-1))
-    life_label = label(bar,"40")
+    life_label = label(bar,str(state.life[0]))
     button(bar,"+",state.adjust.bind(0,1))
     button(bottom,"Life totals",life_dialog)
     var right := VBoxContainer.new()
@@ -81,7 +86,8 @@ func _life(seat: int,value: int):
     if seat == 0:
         life_label.text = str(value)
     else:
-        rivals.set_life(seat,value)
+        rivals.queue_redraw()
+        _refresh_opponent(seat)
 
 func refresh():
     var z = state.zones
@@ -94,6 +100,8 @@ func refresh():
         buttons[zone].text = "%s   ·   %d" % [zone.capitalize(),z[zone].size()]
 
 func close_panel():
+    opponent = -1
+    public_zone = ""
     if is_instance_valid(dialog):
         dialog.hide()
         dialog.queue_free()
@@ -180,7 +188,7 @@ func send(id: int, dest: String):
 
 func life_dialog():
     open_panel("Life totals")
-    for i in range(4):
+    for i in range(state.life.size()):
         var row := HBoxContainer.new()
         list.add_child(row)
         var who: String = "You" if i == 0 else rivals.NAMES[i-1]
@@ -194,3 +202,35 @@ func life_dialog():
 func change(i: int, delta: int):
     state.adjust(i,delta)
     life_dialog()
+
+func _refresh_opponent(seat: int):
+    if seat == opponent:
+        show_opponent(seat, public_zone)
+
+# Reuse the rail's modal and viewer, but never route an opponent through actions().
+func show_opponent(seat: int, zone := ""):
+    if seat < 1 or seat > rivals.NAMES.size() or not state.started:
+        return
+    if zone != "" and zone not in state.PUBLIC_ZONES:
+        return
+    var view: Dictionary = state.public_view(seat)
+    var title := "%s   ·   %d life" % [rivals.NAMES[seat - 1], view.life]
+    if zone != "":
+        title += "\n%s   ·   %d" % [zone.capitalize(), view[zone].size()]
+    open_panel(title)
+    opponent = seat
+    public_zone = zone
+    if zone == "":
+        label(list, "Library   ·   %d        Hand   ·   %d" % [view.library, view.hand])
+        for key in state.PUBLIC_ZONES:
+            var caption: String = "Command zone" if key == "command" else key.capitalize()
+            button(list, "%s   ·   %d" % [caption, view[key].size()], show_opponent.bind(seat,key), key == "command")
+        return
+    button(list, "Back to overview", show_opponent.bind(seat))
+    if view[zone].is_empty():
+        label(list, "No cards here")
+    view[zone].reverse()
+    for row in view[zone]:
+        var b := button(list, row.name.get_slice(" // ",0), Viewer.inspect_card.bind(self,row))
+        b.clip_text = true
+        b.tooltip_text = row.name

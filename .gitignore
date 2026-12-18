@@ -1,3 +1,11 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Local illustrations and complete card faces
+/card_library/art/*
+!/card_library/art/README.txt
+/card_library/inbox/*
+/card_view/images/*
+!/card_view/images/filenames.txt
+/card_view/card_data.json

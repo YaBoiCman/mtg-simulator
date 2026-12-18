@@ -1,4 +1,5 @@
 extends RefCounted
+const Artwork = preload("res://card_view/artwork.gd")
 
 static func lookup(title: String) -> Dictionary:
     var deck = JSON.parse_string(FileAccess.get_file_as_string("res://deck_import/active.json"))
@@ -10,23 +11,47 @@ static func lookup(title: String) -> Dictionary:
     return {"name": title}
 
 static func key(row: Dictionary, side: int) -> String:
-    var base := str(row.name).validate_filename()
-    if row.get("set") and row.get("collector"):
-        base = (str(row.set).to_lower()+"-"+str(row.collector)).validate_filename()
-    return base + ("-back" if side else "")
+    return Artwork.key(row, side)
 
 static func picture(row: Dictionary, side: int = 0) -> Texture2D:
-    for ext in ["png","jpg","jpeg","webp"]:
-        var path: String = "res://card_view/images/" + key(row,side) + "." + ext
-        if ResourceLoader.exists(path):
-            return load(path) as Texture2D
+    for stem in Artwork.candidates(row, side):
+        for ext in Artwork.EXTENSIONS:
+            var path: String = "res://card_view/images/" + stem + "." + ext
+            if ResourceLoader.exists(path):
+                return load(path) as Texture2D
     return null
+
+const DATA_PATH = "res://card_view/card_data.json"
+static var _data: Dictionary = _load_data()
+
+static func _load_data() -> Dictionary:
+    if not FileAccess.file_exists(DATA_PATH):
+        return {}
+    var data = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+    return data if data is Dictionary else {}
+
+static func fields(row: Dictionary, side := 0) -> Dictionary:
+    var faces: Array = _data.get(row.name, [])
+    return faces[side] if side < faces.size() else {}
+
+static func summary(row: Dictionary, side := 0) -> String:
+    var data := fields(row, side)
+    var parts := PackedStringArray()
+    for field in ["mana_cost", "type_line"]:
+        if data.get(field, "") != "":
+            parts.append(data[field])
+    if data.has("power"):
+        parts.append(data.power + "/" + data.toughness)
+    for stat in ["loyalty", "defense"]:
+        if data.has(stat):
+            parts.append(stat.capitalize() + " " + data[stat])
+    return "   ·   ".join(parts)
 
 static func details(row: Dictionary, side: int = 0) -> String:
     var path: String = "res://card_view/images/" + key(row,side) + ".txt"
     if FileAccess.file_exists(path):
         return FileAccess.get_file_as_string(path).strip_edges()
-    return ""
+    return fields(row,side).get("oracle_text", "")
 
 static func face(tex: Texture2D) -> TextureRect:
     var art := TextureRect.new()
@@ -46,31 +71,51 @@ static func inspect_card(host: Node, row: Dictionary, side: int = 0):
     shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     var panel := VBoxContainer.new()
     shade.add_child(panel)
+    panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     panel.set_anchor_and_offset(SIDE_LEFT,0.18,0)
     panel.set_anchor_and_offset(SIDE_RIGHT,0.82,0)
     panel.set_anchor_and_offset(SIDE_TOP,0.04,0)
     panel.set_anchor_and_offset(SIDE_BOTTOM,0.96,0)
     var heading := Label.new()
     var faces := str(row.name).split(" // ")
+    if _data.get(row.name, []).size() == 2:
+        faces = PackedStringArray([_data[row.name][0].name, _data[row.name][1].name])
     heading.text = faces[side]
     heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     heading.add_theme_font_size_override("font_size",22)
     panel.add_child(heading)
     var tex := picture(row,side)
     var info := details(row,side)
+    var stats := Label.new()
+    stats.text = summary(row,side)
+    stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    stats.add_theme_color_override("font_color", Color("#ffe2aa"))
+    panel.add_child(stats)
+    if not tex:
+        tex = Artwork.illustration(row, side)
     if tex:
         var art := face(tex)
         art.size_flags_vertical = Control.SIZE_EXPAND_FILL
         panel.add_child(art)
-    if not tex:
+    if not tex and fields(row,side).is_empty():
         meta_panel(panel, row, side)
     if not info.is_empty():
         var text := RichTextLabel.new()
+        var box := PanelContainer.new()
+        box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+        var style := StyleBoxFlat.new()
+        style.bg_color = Color("#162c42")
+        style.set_content_margin_all(20)
+        style.set_corner_radius_all(10)
+        box.add_theme_stylebox_override("panel", style)
+        panel.add_child(box)
+        box.add_child(text)
         text.text = info
+        text.selection_enabled = true
         text.add_theme_font_size_override("normal_font_size", 19)
         text.size_flags_vertical = Control.SIZE_EXPAND_FILL
-        text.size_flags_stretch_ratio = 0.4 if tex else 1.0
-        panel.add_child(text)
+
     var actions := HBoxContainer.new()
     actions.alignment = BoxContainer.ALIGNMENT_CENTER
     panel.add_child(actions)
@@ -107,7 +152,7 @@ static func meta_panel(panel: VBoxContainer, row: Dictionary, side: int):
     for raw in row.get("categories",[]):
         tags.append(str(raw).get_slice("{",0))
     var parts := str(row.name).split(" // ")
-    var meta := str(row.get("quantity",1))+" in deck"
+    var meta := str(int(row.get("quantity",1)))+" in deck"
     if row.get("foil",false):
         meta += "   •   Foil"
     if parts.size() > 1:

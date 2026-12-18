@@ -1,10 +1,35 @@
-Stop the game. In Finder place card_library directly next to card_view and deck_import. It is hidden in the Godot FileSystem by .gdignore so CSVs in this folder do not become translation resources.
-In Terminal:
-cd ~/mtg-simulator
-python3 card_library/library.py --install
+Sky Garden artwork on Mac
 
-This updates only card_view/view.gd (backed up as card_library/original_view.backup), imports from card_library/inbox and writes coverage.tsv and issues.tsv. Return to Godot, reload changed scripts and allow import before playing. To restore the old panel: cp card_library/original_view.backup card_view/view.gd
+Loose illustrations (recommended for saving disk space)
+Put your own or permitted fan illustrations directly in card_library/art and restart the game.
+No Python, bulk download or duplicate import required. This folder is ignored by the Godot
+importer and private files here are ignored by Git. This workflow runs from the project
+folder. Loose files in this ignored folder are not bundled into exported builds.
 
-For later imports, put your own files in inbox and run:
+Use the set code in lowercase, a hyphen and the collector number, e.g. mom-75.png.
+Add -back for a reverse face, e.g. mom-75-back.png. Alternatively use the face name
+such as Island.jpg to cover every printing. Replace invalid filename characters with
+underscores. Supported extensions are .png .jpg .jpeg .webp. Landscape art around 3:2
+fits best. Loose images are resized in memory to at most 1024 pixels on the long edge.
+Original files are untouched. The cache retains up to 16 loose textures in addition to
+references held by visible cards. Use reasonably sized source files to limit decoding costs.
+
+Full card faces and optional text
+Complete framed card images in card_view/images take priority over loose illustrations.
+Use the same filename rules. Godot imports these files. For rules text use the printing
+key and .txt. For the optional legacy bulk importer put files in card_library/inbox and run
 python3 card_library/library.py
-Or pass a folder path as the last argument instead. Python 3.9+, no dependencies. UTF-8 text. CSV headers: key,name,text or name,text. Copy rona-template.csv into inbox and fill text cells as needed. A key takes priority. Images PNG, JPG, JPEG or WebP. Name by face (e.g. Soporific Springs.txt) or by exact key (mh3-241-back.txt). Each file corresponds to one face. Use separate image and text files if desired. Extra files and conflicting candidates skipped. For a replacement, move the previous matching file out of card_view/images and remove conflicting candidates before running again. Source files never moved. Matching uses current active.json only. Older imports persist in card_view/images and are reused by printing key. Rerun after changing decks. No online downloads. Reports count unique faces, not quantity. The original viewer still picks the first matching printing by card name. Keep local assets private and out of Git if appropriate.
+from the project root. This COPIES matched files into card_view/images and updates
+coverage.tsv and issues.tsv for the active deck. Reports exclude loose art.
+It also accepts UTF-8 CSV with key,name,text or name,text. Ambiguous matches and existing
+files are skipped. The old --install flag is accepted but no longer modifies the viewer.
+
+Within each image type exact printing wins over face name. Without a supplied image
+the hand displays a rules preview. Right-click for full abilities, cost and stats.
+
+Gameplay data
+After changing decks run python3 card_library/card_data.py from the project root.
+This sends the active card names to https://api.scryfall.com/cards/collection in
+batches up to 75 and replaces card_view/card_data.json after all names resolve.
+It does not download any images. Local .txt overrides still take priority.
+Restart the game to use refreshed data. Rules display does not automate abilities.

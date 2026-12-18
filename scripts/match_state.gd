@@ -1,57 +1,83 @@
 extends RefCounted
-## One immutable print record per physical card. Zone lists contain IDs only.
+const PlayerState = preload("res://scripts/player_state.gd")
+const PUBLIC_ZONES = ["command", "battlefield", "graveyard", "exile"]
+
+# Only local card IDs reach the hand and 3D board.
 signal moved(id: int, origin: String, destination: String)
+signal opponent_changed(seat: int)
 signal life_changed(seat: int, value: int)
 
-var zones := {"library": [], "hand": [], "battlefield": [], "graveyard": [], "exile": [], "command": []}
-var records: Array[Dictionary] = []
-var location: Array[String] = []
+var _players: Array[PlayerState] = []
 var life := [40, 40, 40, 40]
 var started := false
 
+# Existing player controls always operate on seat zero.
+var zones: Dictionary:
+    get: return _players[0].zones
+var records: Array[Dictionary]:
+    get: return _players[0].records
+var location: Array[String]:
+    get: return _players[0].location
+
 func load_deck(deck: Dictionary) -> bool:
-    if not records.is_empty() or not deck.get("library") is Array:
+    return load_decks([deck, deck, deck, deck])
+
+func load_decks(decks: Array) -> bool:
+    if not _players.is_empty() or decks.size() != life.size():
         return false
-    for group in ["commanders","library"]:
-        for row in deck.get(group, []):
-            var zone := "command" if group == "commanders" else "library"
-            for i in range(int(row.quantity)):
-                var item: Dictionary = row.duplicate(true)
-                item.id = records.size()
-                item.commander = zone == "command"
-                records.append(item)
-                location.append(zone)
-                zones[zone].append(item.id)
-    return not records.is_empty()
+    var seats: Array[PlayerState] = []
+    for seat in range(decks.size()):
+        var player := PlayerState.new(seat)
+        if not decks[seat] is Dictionary or not player.load_deck(decks[seat]):
+            return false
+        player.deal()
+        seats.append(player)
+    _players = seats
+    return true
 
 func move(id: int, dest: String) -> bool:
-    if id < 0 or id >= records.size() or not zones.has(dest):
+    return move_for(0, id, dest)
+
+func move_for(seat: int, id: int, dest: String) -> bool:
+    if not started or seat < 0 or seat >= _players.size():
         return false
-    var src := location[id]
-    if src == dest or (dest == "command" and not records[id].commander):
+    var player := _players[seat]
+    if id < 0 or id >= player.records.size():
         return false
-    if not started and not (src == "library" and dest == "hand"):
+    var src := player.location[id]
+    if not player.move(id, dest):
         return false
-    zones[src].erase(id)
-    zones[dest].append(id)
-    location[id] = dest
-    moved.emit(id, src, dest)
+    if seat == 0:
+        moved.emit(id, src, dest)
+    else:
+        opponent_changed.emit(seat)
     return true
 
 func deal():
-    if started:
-        return
-    for id in zones.hand:
-        location[id] = "library"
-    zones.library.append_array(zones.hand)
-    zones.hand.clear()
-    zones.library.shuffle()
-    for i in range(mini(7,zones.library.size())):
-        draw()
+    if not started:
+        _players[0].deal()
 
 func draw():
-    if not zones.library.is_empty():
-        move(zones.library.back(),"hand")
+    draw_for(0)
+
+func draw_for(seat: int) -> bool:
+    if seat < 0 or seat >= _players.size():
+        return false
+    var library: Array = _players[seat].zones.library
+    return not library.is_empty() and move_for(seat, library.back(), "hand")
+
+# Public views contain no private IDs, draw order or references to live records.
+func public_view(seat: int) -> Dictionary:
+    if seat < 0 or seat >= _players.size():
+        return {}
+    var player := _players[seat]
+    var view := {"life": life[seat], "hand": player.zones.hand.size(),
+        "library": player.zones.library.size()}
+    for zone in PUBLIC_ZONES:
+        view[zone] = []
+        for id in player.zones[zone]:
+            view[zone].append(player.records[id].duplicate(true))
+    return view
 
 func adjust(seat: int, delta: int):
     if seat >= 0 and seat < life.size():
