@@ -62,11 +62,14 @@ static func inspect_card(host: Node, row: Dictionary, side: int = 0):
         var art := face(tex)
         art.size_flags_vertical = Control.SIZE_EXPAND_FILL
         panel.add_child(art)
-    if not info.is_empty() or not tex:
+    if not tex:
+        meta_panel(panel, row, side)
+    if not info.is_empty():
         var text := RichTextLabel.new()
-        text.text = info if info else "No local image or text yet.\nAdd card_view/images/" + key(row,side) + ".png or .txt"
+        text.text = info
+        text.add_theme_font_size_override("normal_font_size", 19)
         text.size_flags_vertical = Control.SIZE_EXPAND_FILL
-        text.size_flags_stretch_ratio = 0.32 if tex else 1.0
+        text.size_flags_stretch_ratio = 0.4 if tex else 1.0
         panel.add_child(text)
     var actions := HBoxContainer.new()
     actions.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -86,3 +89,40 @@ static func inspect_card(host: Node, row: Dictionary, side: int = 0):
     shade.gui_input.connect(func(event):
         if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
             layer.queue_free())
+
+static func meta_panel(panel: VBoxContainer, row: Dictionary, side: int):
+    var box := PanelContainer.new()
+    var style := StyleBoxFlat.new()
+    style.bg_color = Color("#1e3946")
+    style.border_color = Color("#bf9c64")
+    style.set_border_width_all(2)
+    style.set_corner_radius_all(12)
+    style.set_content_margin_all(16)
+    box.add_theme_stylebox_override("panel",style)
+    panel.add_child(box)
+    var labels := VBoxContainer.new()
+    labels.add_theme_constant_override("separation",9)
+    box.add_child(labels)
+    var tags := PackedStringArray()
+    for raw in row.get("categories",[]):
+        tags.append(str(raw).get_slice("{",0))
+    var parts := str(row.name).split(" // ")
+    var meta := str(row.get("quantity",1))+" in deck"
+    if row.get("foil",false):
+        meta += "   •   Foil"
+    if parts.size() > 1:
+        meta += "   •   " + ("Back" if side else "Front")
+    var lines := [key(row,side).to_upper(),meta]
+    if not tags.is_empty():
+        lines.append("Deck tags   ·   "+", ".join(tags))
+    if parts.size() > 1:
+        lines.append("Other face   ·   "+parts[1-side])
+    if details(row,side).is_empty():
+        lines.append("No rules text imported")
+    for line in lines:
+        var label := Label.new()
+        label.text = line
+        label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        label.add_theme_font_size_override("font_size",17)
+        label.add_theme_color_override("font_color",Color("#f6dc9e") if labels.get_child_count()==0 else Color("#dce8ee"))
+        labels.add_child(label)
