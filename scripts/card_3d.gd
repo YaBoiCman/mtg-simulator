@@ -148,15 +148,15 @@ func on_input(
 
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.double_click:
-				toggle_tap()
+				action_requested.emit(self, "tap")
 
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			action_requested.emit(self, "menu")
 
 
-func toggle_tap():
+func set_tapped(value: bool):
 
-	tapped = not tapped
+	tapped = value
 
 	if rotation_tween != null and rotation_tween.is_valid():
 		rotation_tween.kill()

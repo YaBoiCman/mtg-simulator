@@ -1,6 +1,11 @@
 extends CanvasLayer
 const Viewer = preload("res://card_view/view.gd")
 const DEST := {"battlefield":"Play to battlefield","hand":"Return to hand","graveyard":"Move to graveyard","exile":"Exile","command":"Return to command zone","library":"Put on top of library"}
+const Mana = preload("res://scripts/mana.gd")
+var mana_panel := VBoxContainer.new()
+var totals: Label
+var amounts := {}
+var mode: Button
 var state
 var rivals
 var opponent := -1
@@ -81,6 +86,9 @@ func setup(model, portraits):
     right.offset_bottom = -5
     buttons.library = button(right,"",state.draw,true)
     state.life_changed.connect(_life)
+    setup_mana(left)
+    state.action_applied.connect(refresh_mana)
+    refresh_mana({})
 
 func _life(seat: int,value: int):
     if seat == 0:
@@ -160,11 +168,23 @@ func actions(id: int, previous := ""):
     open_panel("%s   ·   #%d\n%s" % [row.name.get_slice(" // ",0), id+1, zone.capitalize()])
     button(list,"Inspect",inspect.bind(id))
     if zone == "battlefield":
-        button(list,"Tap / Untap",tap.bind(id))
+        if state.assisted and Mana.source(row):
+            if not state.is_tapped(0,id):
+                button(list,"Tap for {" + Mana.source(row) + "}",tap.bind(id))
+                button(list,"Tap without mana",tap_only.bind(id))
+            else:
+                label(list,"Tapped until your next turn")
+        else:
+            button(list,"Tap / Untap",tap.bind(id))
+            if state.assisted and Mana.land(row):
+                label(list,"Only basic lands produce mana in this version.")
     for dest in DEST:
         if dest == zone or (dest == "command" and not row.commander):
             continue
         var caption: String = DEST[dest]
+        if state.assisted and dest == "battlefield":
+            if zone not in ["hand","command"]: continue
+            caption = "Play land" if Mana.land(row) else "Cast  " + row.get("mana_cost","")
         if zone == "hand" and dest == "graveyard":
             caption = "Discard"
         button(list,caption,send.bind(id,dest),dest=="battlefield")
@@ -177,14 +197,14 @@ func inspect(id: int):
 
 func tap(id: int):
     close_panel()
-    for c in get_parent().board.cards:
-        if c.get_meta("id") == id:
-            c.toggle_tap()
-            return
+    state.toggle_tap(id)
 
 func send(id: int, dest: String):
     close_panel()
-    state.move(id,dest)
+    if dest == "battlefield":
+        play(id)
+    else:
+        state.move(id,dest)
 
 func life_dialog():
     open_panel("Life totals")
@@ -231,6 +251,96 @@ func show_opponent(seat: int, zone := ""):
         label(list, "No cards here")
     view[zone].reverse()
     for row in view[zone]:
-        var b := button(list, row.name.get_slice(" // ",0), Viewer.inspect_card.bind(self,row))
+        var caption: String = row.name.get_slice(" // ",0)
+        if row.get("tapped",false):
+            caption += "   ·   Tapped"
+        var b := button(list, caption, Viewer.inspect_card.bind(self,row))
         b.clip_text = true
         b.tooltip_text = row.name
+
+func setup_mana(left: VBoxContainer):
+    mode = button(left,"",switch_mode,true)
+    mode.tooltip_text = "Switch modes and clear floating mana. Cards stay tapped."
+    var panel := PanelContainer.new()
+    left.add_child(panel)
+    panel.add_theme_stylebox_override("panel",frame(Color("#947858"),Color("#101e31f5")))
+    panel.add_child(mana_panel)
+    totals = label(mana_panel,"")
+    totals.add_theme_font_size_override("font_size",14)
+    var grid := GridContainer.new()
+    grid.columns = 3
+    mana_panel.add_child(grid)
+    for i in Mana.COLORS.size():
+        var cell := label(grid,"")
+        cell.add_theme_color_override("font_color",Color(Mana.TINTS[i]))
+        cell.mouse_filter = Control.MOUSE_FILTER_STOP
+        cell.tooltip_text = Mana.NAMES[i]
+        amounts[Mana.COLORS[i]] = cell
+    panel.tooltip_text = "Double-click basic lands to add mana. Floating mana clears when the phase changes."
+
+func refresh_mana(_event: Dictionary):
+    mode.text = "Rules-assisted  ⇄" if state.assisted else "Sandbox  ⇄"
+    mana_panel.get_parent().visible = state.assisted
+    var info = state.mana_view(0)
+    totals.text = "Floating  %d   ·   Ready  %d\nPotential  %d" % [info.floating,info.ready,info.potential]
+    for color in Mana.COLORS:
+        amounts[color].text = "%s %d" % [color,info.pool[color]]
+
+func switch_mode():
+    state.set_assisted(not state.assisted)
+
+func tap_only(id: int):
+    close_panel()
+    state.submit(state.action(state.Kind.TAP,0,id))
+
+func play(id: int):
+    var request = state.play_action(0,id)
+    if request.kind == state.Kind.CAST:
+        var plan = state.quote(request)
+        if plan.get("flexible",false):
+            payment_panel(request,plan)
+            return
+    finish_play(request)
+
+func finish_play(request):
+    close_panel()
+    var result = state.submit(request)
+    if not result.ok:
+        open_panel(state.records[request.card_id].name.get_slice(" // ",0))
+        var error := label(list,result.reason)
+        error.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        label(list,"No mana spent. Card unchanged.")
+
+func payment_panel(request,plan: Dictionary):
+    var row = state.records[request.card_id]
+    open_panel(row.name.get_slice(" // ",0) + "   " + row.mana_cost)
+    label(list,"Colored and colorless requirements reserved")
+    var prompt := label(list,"")
+    var counts := {}
+    var pay := Button.new()
+    var update := func():
+        var left: int = plan.generic - Mana.total(request.payment)
+        prompt.text = "Choose %d more for the generic cost" % left if left else "Payment ready"
+        pay.disabled = left != 0
+        for key in counts:
+            counts[key].text = "%d / %d" % [request.payment[key],plan.remaining[key]]
+    for i in Mana.COLORS.size():
+        var key: String = Mana.COLORS[i]
+        if not plan.remaining[key]: continue
+        request.payment[key] = 0
+        var line := HBoxContainer.new()
+        list.add_child(line)
+        label(line,Mana.NAMES[i]).custom_minimum_size.x = 95
+        button(line,"−",func():
+            request.payment[key] = maxi(0,request.payment[key]-1)
+            update.call())
+        counts[key] = label(line,"")
+        button(line,"+",func():
+            if Mana.total(request.payment) < plan.generic and request.payment[key] < plan.remaining[key]:
+                request.payment[key] += 1
+                update.call())
+    pay.text = "Pay and cast"
+    pay.custom_minimum_size.y = 38
+    list.add_child(pay)
+    pay.pressed.connect(finish_play.bind(request))
+    update.call()

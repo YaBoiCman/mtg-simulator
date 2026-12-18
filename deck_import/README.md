@@ -1,5 +1,7 @@
 # Import a Commander deck on Mac
 
+For in-game importing press F5 and use the pregame screen described in START-HERE.md. The following optional Python workflow changes the project deck.
+
 Stop the game. From the project root, run the Python 3.9+ importer with a saved UTF-8 text or CSV export. No packages or network connection are required.
 
 - **Archidekt** — Export quantity-first text with categories enabled. Keep Commander and Maybeboard tags. For CSV include Quantity, Name, Category, Secondary Categories, Edition Code, Collector Number and Finish. Scryfall ID is optional.

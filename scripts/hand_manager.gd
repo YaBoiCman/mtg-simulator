@@ -1,4 +1,5 @@
 extends CanvasLayer
+signal request_play(id: int)
 signal request_menu(id: int)
 var state
 
@@ -15,6 +16,8 @@ var draw_button: Button
 
 func _ready():
 	create_buttons()
+	state.hand_redealt.connect(refresh_hand)
+	state.match_started.connect(keep_hand)
 	show_hand()
 	get_viewport().size_changed.connect(arrange_hand)
 
@@ -218,14 +221,14 @@ func create_buttons():
 	keep_button = Button.new()
 	keep_button.text = "Keep Hand"
 	keep_button.custom_minimum_size = Vector2(130, 45)
-	keep_button.pressed.connect(keep_hand)
+	keep_button.pressed.connect(state.keep)
 
 	container.add_child(keep_button)
 
 	mulligan_button = Button.new()
 	mulligan_button.text = "Mulligan"
 	mulligan_button.custom_minimum_size = Vector2(130, 45)
-	mulligan_button.pressed.connect(mulligan)
+	mulligan_button.pressed.connect(state.deal)
 
 	container.add_child(mulligan_button)
 
@@ -244,14 +247,11 @@ func keep_hand():
 	mulligan_button.hide()
 	draw_button.hide()
 
-func mulligan():
-	if state.started:
-		return
+func refresh_hand():
 	for card in hand:
 		card.queue_free()
 
 	hand.clear()
-	state.deal()
 	show_hand()
 
 func card_input(event, card):
@@ -264,4 +264,4 @@ func card_input(event, card):
 		if event.shift_pressed:
 			request_menu.emit(id)
 		else:
-			state.move(id,"battlefield")
+			request_play.emit(id)

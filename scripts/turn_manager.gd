@@ -1,4 +1,4 @@
-extends Node
+extends RefCounted
 
 signal phase_changed(phase_name: String)
 signal turn_changed(player: int, turn: int)
@@ -34,10 +34,10 @@ var button_names = [
 ]
 
 
-func advance_phase():
+func _advance_phase():
 
 	if current_phase == Phase.END_STEP:
-		end_turn()
+		_end_turn()
 		return
 
 	current_phase += 1
@@ -47,7 +47,7 @@ func advance_phase():
 	print("Current phase: ", get_phase_name())
 
 
-func end_turn():
+func _end_turn():
 
 	current_player = (current_player + 1) % player_count
 

@@ -1,6 +1,8 @@
 extends RefCounted
 ## IDs are local to this seat. Each instance owns its arrays and card metadata.
+var mana := preload("res://scripts/mana.gd").new()
 var seat: int
+var tapped := {}
 var zones := {"library": [], "hand": [], "battlefield": [], "graveyard": [], "exile": [], "command": []}
 var records: Array[Dictionary] = []
 var location: Array[String] = []
@@ -31,12 +33,19 @@ func load_deck(deck: Dictionary) -> bool:
                 zones[zone].append(item.id)
     return not records.is_empty()
 
-func move(id: int, dest: String) -> bool:
+func can_move(id: int, dest: String) -> bool:
     if id < 0 or id >= records.size() or not zones.has(dest):
         return false
     var src := location[id]
     if src == dest or (dest == "command" and not records[id].commander):
         return false
+    return true
+
+func move(id: int, dest: String) -> bool:
+    if not can_move(id, dest):
+        return false
+    var src := location[id]
+    tapped.erase(id)
     zones[src].erase(id)
     zones[dest].append(id)
     location[id] = dest

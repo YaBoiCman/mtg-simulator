@@ -17,8 +17,11 @@ func show_id(id: int):
             child.font_size = 24
     if not tex:
         var cost := Label3D.new()
-        cost.text = Viewer.fields(row).get("mana_cost", "")
-        cost.font_size = 30
+        var source := preload("res://scripts/mana.gd").source(row)
+        cost.text = source if source else Viewer.fields(row).get("mana_cost", "")
+        cost.font_size = 136 if source else 30
+        if source:
+            cost.modulate = Color(state.Mana.TINTS[state.Mana.COLORS.find(source)])
         cost.pixel_size = 0.00058
         cost.rotation_degrees.x = -90
         cost.position.y = 0.005
